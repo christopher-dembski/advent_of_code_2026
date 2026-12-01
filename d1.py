@@ -8,11 +8,14 @@ def parse_input(file_name):
         return tuple(int(line) for line in file.read().strip().split())
 
 
-def part_one(file_name):
+def solve(file_name, part):
     ids = parse_input(file_name)
     counts = Counter(ids)
-    most_common_ids = (identifier for identifier, count in counts.most_common(3))
-    return reduce(mul, most_common_ids)
+    # Part 1: Most Common -> Least Common
+    # Part 2: Least Common -> Most Common
+    sorted_ids = sorted(counts, key=lambda identifier: counts[identifier], reverse=part==1)
+    return reduce(mul, sorted_ids[:3])
 
 
-print(part_one('inputs/d1a.txt'))
+print(solve('inputs/d1a.txt', part=1))
+print(solve('inputs/d1a.txt', part=2))
