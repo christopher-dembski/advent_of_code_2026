@@ -1,17 +1,20 @@
 import itertools as it
 
-RAINBOW = 'roygbv'
-
 
 def parse_input(file_name):
     with open(file_name) as f:
         return f.read().strip()
 
 
-def part_one(file_name):
+def rearrange_for_longest_distance(program):
+    return ''.join(sorted(program, key='rvbgyo'.index))
+
+
+def solve(file_name, part):
     program = parse_input(file_name)
-    waypoint_sequence = it.cycle(RAINBOW)
-    next(waypoint_sequence)  # robot starts on first letter
+    if part == 2:
+        program = rearrange_for_longest_distance(program)
+    waypoint_sequence = it.cycle('oygbvr')
     distance = 0
     for letter in program:
         while letter != next(waypoint_sequence):
@@ -20,4 +23,5 @@ def part_one(file_name):
     return distance
 
 
-print(part_one('inputs/d2a.txt'))
+print(solve('inputs/d2a.txt', part=1))
+print(solve('inputs/d2a.txt', part=2))
