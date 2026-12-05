@@ -24,4 +24,11 @@ def part_one(file_name):
     return sum(min_instructions(barcode) for barcode in barcodes)
 
 
+def part_two(file_name):
+    barcode_components = parse_input(file_name)
+    barcode = ''.join(barcode_components)
+    return min_instructions(barcode)
+
+
 print(part_one('inputs/d4a.txt'))
+print(part_two('inputs/d4a.txt'))
