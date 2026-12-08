@@ -33,14 +33,7 @@ def backspace():
     return lambda prev: prev // 10
 
 
-OPERATOR_MAP = {
-    'append': append,
-    '*': multiply,
-    '/': floor_division,
-    '->': replace,
-    'oct': octal,
-    'bksp': backspace,
-}
+OPERATOR_MAP = {'append': append, '*': multiply, '/': floor_division, '->': replace, 'oct': octal, 'bksp': backspace, }
 
 
 def parse_operation(button_description):
@@ -50,25 +43,37 @@ def parse_operation(button_description):
     return OPERATOR_MAP[operator](*operands)
 
 
-### Main Functions ###
+### Solution ###
 
-def reachable_numbers(operations, max_button_presses=3):
+def reachable_numbers_part_one(operations, max_button_presses=3):
     reachable = set()
     reachable_last_iteration = {0}
     for press in range(max_button_presses):
-        reachable_this_iteration = set()
-        for n in reachable_last_iteration:
-            for op in operations:
-                reachable_this_iteration.add(op(n))
+        reachable_this_iteration = {op(n) for n in reachable_last_iteration for op in operations}
         reachable.update(reachable_this_iteration)
         reachable_last_iteration = reachable_this_iteration
     return reachable
 
 
-def part_one(file_name):
+def reachable_number_part_two(operations, maximum=9999):
+    reachable = {0}
+    unexplored = {0}
+    while unexplored:
+        n = unexplored.pop()
+        for op in operations:
+            result = op(n)
+            if result not in reachable and result <= maximum:
+                reachable.add(result)
+                unexplored.add(result)
+
+    return reachable
+
+
+def solve(file_name, part):
     button_descriptions = parse_input(file_name)
     operations = tuple(parse_operation(button_description) for button_description in button_descriptions)
-    return sum(reachable_numbers(operations))
+    return sum(reachable_numbers_part_one(operations) if part == 1 else reachable_number_part_two(operations))
 
 
-print(part_one('inputs/d5a.txt'))
+print(solve('inputs/d5a.txt', part=1))
+print(solve('inputs/d5a.txt', part=2))
